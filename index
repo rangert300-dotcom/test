@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan Range | The Translation Layer</title>
+    <meta name="description" content="Unified portfolio for Ryan Range: Enterprise Consulting, Residential Tech Support, and Systems Thinking.">
+    <style>
+        /* * DESIGN SYSTEM: "The Switchboard"
+         * Inspiration: taylorhuston.me
+         * Vibe: Minimalist, High-Contrast, Data-Dense but Scannable.
+         */
+
+        :root {
+            --bg: #111111;
+            --fg: #eeeeee;
+            --muted: #888888;
+            --border: #333333;
+            
+            /* Status Colors */
+            --ent-blue: #3b82f6;   /* Range IT */
+            --res-green: #10b981;  /* Telly Tech */
+            --per-orange: #f59e0b; /* Personal/Click */
+            --res-purple: #d946ef; /* Resume */
+            
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", "Source Code Pro", monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 1.5rem;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        /* --- HEADER --- */
+        header {
+            margin-bottom: 4rem;
+            border-left: 2px solid var(--border);
+            padding-left: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .tagline {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .bio {
+            color: #cccccc;
+            font-size: 1.05rem;
+            max-width: 600px;
+        }
+
+        /* --- SECTIONS (THE SWITCHBOARD) --- */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            display: block;
+            text-decoration: none;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: #666;
+            transform: translateY(-2px);
+        }
+
+        /* Status Indicator Line */
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: currentColor; /* Inherits from specific ID color */
+        }
+
+        .card-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        .card li {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.4rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: var(--muted);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--muted);
+            width: 100%;
+        }
+
+        .links a {
+            color: var(--fg);
+            text-decoration: none;
+            margin: 0 1rem;
+            border-bottom: 1px dotted var(--muted);
+        }
+        
+        .links a:hover { border-bottom-style: solid; }
+
+        /* --- MOBILE TWEAKS --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .card { padding: 1.5rem; }
+            body { padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Ryan Range</h1>
+        <span class="tagline">The Translation Layer</span>
+        <p class="bio">
+            Six years of turning chaos into infrastructure across legal, maritime, and MSP environments. 
+            I bridge technical capability and business utility—usually alone, always accountable.
+        </p>
+    </header>
+
+    <main class="grid">
+
+        <a href="https://range.it.com" class="card" style="color: var(--ent-blue);">
+            <div class="card-meta">
+                <span class="status-dot"></span> Enterprise Consulting
+            </div>
+            <h2>Range IT</h2>
+            <p>High-stakes systems engineering and strategy. Identity (Entra ID), Infrastructure, and AI Implementation for zero-fail environments.</p>
+            <ul>
+                <li>Identity & Access (Zero Trust)</li>
+                <li>Secure AI Operations (LLM Ops)</li>
+                <li>Fractional Leadership & Rescue</li>
+            </ul>
+        </a>
+
+        <a href="https://ryanrange.click" class="card" style="color: var(--per-orange);">
+            <div class="card-meta">
+                <span class="status-dot"></span> Systems & Thoughts
+            </div>
+            <h2>RyanRange.click</h2>
+            <p>My personal sandbox. Documentation of the systems I run, the "AI Crash Course" workshop, and open-source workflows.</p>
+            <ul>
+                <li>Personal Stack Documentation</li>
+                <li>Non-Technical AI Workshops</li>
+                <li>Direct Contact (No Gatekeepers)</li>
+            </ul>
+        </a>
+
+        <a href="https://tellytechservices.com" class="card" style="color: var(--res-green);">
+            <div class="card-meta">
+                <span class="status-dot"></span> Residential Support
+            </div>
+            <h2>Telly Tech Services</h2>
+            <p>Rapid response in-home tech support for New Orleans. Flat-rate, plain English, sweat equity. "We show up and fix it."</p>
+            <ul>
+                <li>$75 Flat Rate Visits</li>
+                <li>Smart Home & WiFi Optimization</li>
+                <li>Trusted Local Service</li>
+            </ul>
+        </a>
+
+        <a href="https://github.com/rangert300-dotcom/resume.ryanrange" class="card" style="color: var(--res-purple);">
+            <div class="card-meta">
+                <span class="status-dot"></span> Professional History
+            </div>
+            <h2>Experience / CV</h2>
+            <p>A snapshot of my professional history. From managing IT for a 386-passenger vessel to modernizing legal firm infrastructure.</p>
+            <ul>
+                <li>IT Systems Admin (Legal Defense)</li>
+                <li>IT Manager (Maritime/Viking)</li>
+                <li>Project Engineer (MSP)</li>
+            </ul>
+        </a>
+
+    </main>
+
+    <footer>
+        <div class="links">
+            <a href="https://github.com/rangert300-dotcom">GitHub</a>
+            <a href="https://linkedin.com/in/ryanrange">LinkedIn</a>
+            <a href="mailto:ryan@range.it.com">ryan@range.it.com</a>
+        </div>
+        <br>
+        <p>OPERATING FROM NEW ORLEANS, LA</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
